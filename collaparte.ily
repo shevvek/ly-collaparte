@@ -18,7 +18,7 @@
   \context {
     \Score
     collaParteEventClasses =
-    #'(Override 
+    #'(Override
        Revert
        music-event)
     collaParteExcludeEvents =
@@ -36,7 +36,7 @@
        tempo-change-event
        spacing-section-event)
     collaParteLocalEvents =
-    #'(Override 
+    #'(Override
        Revert
        UnsetProperty
        SetProperty
@@ -100,10 +100,10 @@ take precedence. Add the property 'relay = #t to every copied event."
               (relay (or has-relay (ly:make-dispatcher))))
          (ly:add-listener
           (lambda (ev)
-            (and-let* ((allowed-events 
+            (and-let* ((allowed-events
                         (ly:context-property ctx 'collaParteEventClasses))
                        ((any (cut ly:in-event-class? ev <>) allowed-events))
-                       (banned-events 
+                       (banned-events
                         (ly:context-property ctx 'collaParteExcludeEvents))
                        ((not (any (cut ly:in-event-class? ev <>) banned-events)))
                        (ev-copy (ly:event-deep-copy ev)))
@@ -280,11 +280,12 @@ so that contexts with appropriate ids can be kept alive in the client staves."
 
 #(define (voice-defaults id-ops-pair)
    "Make sure contexts with numerical ids have corresponding voice settings."
-   (let ((id-num (car id-ops-pair)))
-     (if (string? id-num)
-         (cons (ly:get-context-mods
-                (context-mod-from-music
-                 (make-voice-props-set (string->number id-num))))
+   (let* ((id (car id-ops-pair))
+          (id-num (and (string? id)
+                       (string->number id))))
+     (if id-num
+         (cons (ly:get-context-mods (context-mod-from-music
+                                     (make-voice-props-set id-num)))
                (cdr id-ops-pair))
          (cdr id-ops-pair))))
 
