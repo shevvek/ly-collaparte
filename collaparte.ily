@@ -16,7 +16,7 @@
 %%  You should have received a copy of the GNU General Public License
 %%  along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-\version "2.25.18"
+\version "2.26.0"
 % -*- master: tests.ly;
 
 #(use-modules (srfi srfi-2)
@@ -42,7 +42,7 @@
     collaParteExcludeEvents =
     #'(structural-event
        mark-event
-       time-signature-event
+       reference-time-signature-event
        key-change-event
        caesura-event
        footnote-event
